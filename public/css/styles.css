@@ -206,26 +206,7 @@ img {
 }
 
 .site-header--home .container {
-  flex-wrap: nowrap;
-}
-
-.site-header--home nav {
-  min-width: 0;
-}
-
-.site-header--home .nav-links {
-  flex-wrap: nowrap;
-  gap: 0;
-}
-
-.site-header--home .nav-links li {
-  min-width: 0;
-}
-
-.site-header--home .nav-links a {
-  display: block;
-  padding: 0 14px;
-  white-space: nowrap;
+  padding-block: 8px;
 }
 
 .site-header--home .nav-links li:last-child {
@@ -233,7 +214,6 @@ img {
 }
 
 .site-header--home .nav-links .btn {
-  margin-left: 12px;
   padding: 10px 20px;
 }
 
@@ -267,8 +247,7 @@ img {
 }
 
 .hero-media {
-  width: 600px;
-  flex-shrink: 0;
+  max-width: 600px;
 }
 
 .hero-image {
@@ -755,7 +734,22 @@ img {
   padding-top: 24px;
 }
 
+@media (max-width: 1024px) {
+  .hero-inner {
+    flex-direction: column-reverse;
+  }
+
+  .hero-media {
+    max-width: 80%;
+  }
+}
+
 @media (max-width: 768px) {
+  .hero-media {
+    max-width: 100%;
+  }
+
+
   h1 {
     font-size: 40px;
   }
@@ -778,6 +772,10 @@ img {
     order: 0;
   }
 
+  .playbook-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .card-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -795,6 +793,10 @@ img {
 @media (max-width: 480px) {
   h1 {
     font-size: 34px;
+  }
+
+  .playbook-grid {
+    grid-template-columns: 1fr;
   }
 
   .card-grid {
