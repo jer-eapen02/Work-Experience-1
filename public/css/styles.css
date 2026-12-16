@@ -662,6 +662,10 @@ img {
   resize: vertical;
 }
 
+.new-input {
+  display: none;
+}
+
 .form-status {
   margin-top: 16px;
   font-weight: 700;
