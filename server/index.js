@@ -25,7 +25,7 @@ function signTimestamp(timestamp) {
 
 // Issues timestamp to contact.js
 app.get('/api/form-token', (req, res) => {
-  const timestamp = Math.floor(Date.now() / 1000);
+  const timestamp = Date.now();
   const signature = signTimestamp(timestamp);
 
   res.json({ timestamp, signature });
@@ -38,9 +38,9 @@ app.post('/contact', (req, res) => {
   const website = (req.body.website || '').trim();
   const form_ts = req.body.form_ts;
   const form_sig = req.body.form_sig;
-  const formLoadTime = Math.floor(Date.now() / 1000);
+  const formLoadTime = Date.now();
   const submittedTime = Number(form_ts);
-  const elapsedSeconds = formLoadTime - submittedTime;
+  const elapsedTime = formLoadTime - submittedTime;
 
   // Ensures timestamp and signature exist
   if (!Number.isFinite(submittedTime) || !form_sig) {
@@ -58,7 +58,7 @@ app.post('/contact', (req, res) => {
   }
 
   // If the form is submitted within 3 seconds of loading, we assume it's a bot and don't send the form to support
-  if (elapsedSeconds <= 3) {
+  if (elapsedTime < 3000) {
     return res.json({ ok: true });
   }
 

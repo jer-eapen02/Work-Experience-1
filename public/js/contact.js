@@ -47,7 +47,7 @@ form.addEventListener('submit', async (event) => {
   }
 
   // If the form is submitted within 3 seconds of loading, we assume it's a bot and don't send the form to support
-  if (Date.now() - loadedAt <= 3000) {
+  if (Date.now() - loadedAt < 3000) {
     form.reset();
     statusEl.textContent = "Thanks, we'll be in touch within one business day.";
     statusEl.classList.add('form-status--success');
