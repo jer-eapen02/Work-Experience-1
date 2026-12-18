@@ -33,3 +33,52 @@ In production `sendToSupport()` emails support@calicomedia.co. Locally it append
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+
+## Environment variables
+
+The contact form requires a FORM_SECRET environment variable to generate and verify form tokens.
+
+Before starting the application, generate a secure random secret and set it in your environment.
+
+
+Windows (PowerShell)
+
+1. Generate a random secret (do this just once):
+
+```powershell
+node -p "require('crypto').randomBytes(32).toString('hex')"
+```
+
+2. Set the generated value (save for future use):
+
+```powershell
+$env:FORM_SECRET = "paste-generated-secret-here"
+```
+
+3. Start the application:
+
+```powershell
+npm start
+```
+
+
+macOS / Linux
+
+1. Generate a random secret (do this just once):
+
+```sh
+node -p "require('crypto').randomBytes(32).toString('hex')"
+```
+
+2. Set the generated value (save for future use):
+
+```sh
+export FORM_SECRET="paste-generated-secret-here"
+```
+
+3. Start the application:
+
+```sh
+npm start
+```
